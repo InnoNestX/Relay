@@ -6,10 +6,10 @@ gate** checks the flow was followed and re-runs until it passes (default pass 80
 
 - Source: https://github.com/InnoNestX/Relay
 - Docs: https://innonestx.github.io/Relay/  (English, with a 中文 toggle)
-- ClawHub: `clawhub install relay` (skill) · `clawhub package` → relay (plugin)
+- ClawHub: `clawhub install @xuxuclassmate/relay` (skill) · `clawhub package inspect @xuxuclassmate/relay` (plugin)
 
 ## Tags
-- `latest`, `0.2.0` — multi-arch (arm64 / amd64).
+- `latest`, `0.5.0` — multi-arch (arm64 / amd64).
 
 ## Use as an MCP server
 Point any MCP client (Claude Code, Cursor, Gemini CLI, ChatGPT connectors, …) at:

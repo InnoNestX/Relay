@@ -66,7 +66,8 @@ docker run -i --rm xuxuclassmate/relay:0.4.2@sha256:4ce5281fc95bbc709caf47c53003
 Copy `plugins/cursor/relay.mdc` into `.cursor/rules/`, and/or add `plugins/cursor/mcp.json` to `.cursor/mcp.json`.
 
 ### ClawHub
-`clawhub install relay` (skill) · `clawhub package` → `relay` (OpenClaw plugin).
+`clawhub install @xuxuclassmate/relay` (skill) · `clawhub package inspect @xuxuclassmate/relay` (OpenClaw plugin).
+Keep the `@xuxuclassmate/` prefix: another author also has a skill named `relay`.
 
 ### GPT · Gemini · Grok · DeepSeek · Muse · others
 Each tool has a ready-made integration under **`plugins/`** (`chatgpt/`, `gemini/`, `grok/`,
