@@ -81,10 +81,12 @@ A typical split for "test one requirement":
 - 测试不排队：测试助手已有在测批次、又来新批次，或单批用例量大到当天测不完 → 按 `parallel-helper-scale-out` 新建临时助手并行。
 - 已造好的测试数据优先安排尽快验证（数据有时效）。
 - 新的**常驻**助手只能由主管建，且职责不能与现有助手重叠；重叠就改分工表，不多建。
+- 主管维护一份**保护列表**，记录各通道持有的共用活动、配置和账号；派新通道前先查，通道结束后释放。
 
 - No queuing for testing: when the test assistant already has a batch under test and another batch arrives, or a single batch has so many cases it cannot be finished that day → spin up temporary assistants to run in parallel per `parallel-helper-scale-out`.
 - Prioritize validating already-built test data as soon as possible (data has a shelf life).
 - New **permanent** assistants may only be created by the supervisor, and their responsibilities must not overlap with existing assistants; if there is overlap, revise the division-of-labor table rather than creating more.
+- The supervisor keeps one **protection list** of the shared campaigns, configs and accounts each channel holds; check it before dispatching a new channel and release items when a channel ends.
 
 ### 5. 跟进 · Follow Up
 - 下游回报不完整：只追要缺的那一项，不重做。
@@ -93,6 +95,7 @@ A typical split for "test one requirement":
   - 需要研发回复：经通知助手按研发合并一条去催，同时让测试继续测其他用例。
   - 需要用户决定：编号列出，一次性问。
 - 用户长时间未答的待确认项：标「先挂」并继续其他工作，不阻塞整批。
+- 汇报阻塞时**逐个需求**写：卡在哪、原因、需要用户提供什么。
 
 - Incomplete downstream report: chase only the missing item, do not redo the whole thing.
 - Downstream blocker: distinguish "needs a user decision" from "needs an answer from dev/product."
@@ -100,6 +103,7 @@ A typical split for "test one requirement":
   - Needs a dev reply: have the notification assistant send one consolidated nudge to the developer, while letting testing continue on other cases.
   - Needs a user decision: list the items numbered and ask them all at once.
 - Items awaiting confirmation the user has not answered for a long time: mark them "parked" and continue other work — do not block the whole batch.
+- Report blockers **one requirement at a time**: where it is stuck, why, and what is needed from the user.
 
 ### 6. 汇总回报用户 · Consolidate and Report to the User
 一条消息，结构：

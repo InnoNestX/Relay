@@ -1,9 +1,9 @@
 ---
-description: Run the relay scoring gate on the current work (follow-the-flow check + score).
+description: Run the Relay scoring gate on the current work (follow-the-flow check + score).
 ---
 Load `skills/workflow-scorecard/SKILL.md` and `templates/scorecard.md`.
 
-1. First the hard gate: did this work actually follow the relay flow (dispatch
+1. First the hard gate: did this work actually follow the Relay flow (dispatch
    with the user's words, reviewed cases before saving, testers made their own
    data, per-step evidence, online report with synced IDs, defects filed +
    notified, no security red lines)? If a key step is missing or out of order,

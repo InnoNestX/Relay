@@ -39,6 +39,7 @@ Resolver, resolution time (converted to {TZ}), resolution, resolution version/br
    | 研发解决为「设计如此/不予解决」但与最新需求矛盾 | 不关不激活，汇总给用户决定 |
    | 指派产品的文档项 | 文档已更新 → 解决方案「已解决」后关闭 |
 7. **更新报告**：复测**不另出报告**；有关联需求报告就更新那份（结果、缺陷表、汇总页三处同步）；没有报告就不做。
+   - 缺陷通过后，把因它**阻塞或失败的关联用例**一并复测；只关缺陷不算闭环。
 8. **回报**：每张单结论 + 链接；激活的附消息链接。
 
 1. **Export**: the defect assistant exports the fields above to `<working directory>/retest/<date>_notes.md`.
@@ -55,6 +56,7 @@ Resolver, resolution time (converted to {TZ}), resolution, resolution version/br
    | Developer resolved as "By design / Won't fix" but it contradicts the latest requirement | Do not close or reactivate; consolidate for the user to decide |
    | Doc item assigned to the product owner | Document updated → close after setting the resolution to "Resolved" |
 7. **Update the report**: a retest **does not produce a separate report**; if there is a linked requirement report, update it (three-way sync of result, defect table, summary page); if there is no report, do nothing.
+   - Once a defect passes, also rerun the **linked cases it had blocked or failed**; closing the ticket alone does not close the loop.
 8. **Report back**: each ticket's conclusion + link; for reactivated ones, attach the message link.
 
 ## 复测备注模板（交缺陷助手照录）· Retest Note Template (hand to the defect assistant to copy verbatim)
@@ -119,3 +121,4 @@ Defect assistant (close/reactivate), notifier assistant (reactivation notice), t
 - [ ] 备注含环境/数据/步骤/预期/实际/截图 — Note includes environment/data/steps/expected/actual/screenshot
 - [ ] 激活后已通知研发 — Developer notified after reactivation
 - [ ] 关联报告三处已同步 — Linked report synced across all three places
+- [ ] 因该缺陷阻塞/失败的用例已补测 — Cases this defect had blocked or failed have been rerun

@@ -46,17 +46,19 @@ description: 测试助手忙不过来、同时有多个批次、用户要求测�
 
 ## 分步流程（主管）· Step-by-Step Process (Supervisor)
 1. **拆块**：按「互不依赖、数据不冲突」拆：不同模块、不同端、不同角色账号、不同真机、不同研发的复测单。两个临时助手**不要共用同一批会改状态的数据**。
+   - 躲不开共用的活动、配置或账号，先写**保护列表**：对象、持有的块、到期时间、禁止的动作（改 / 提前结束 / 踢下线）。每个块派单时都附上完整列表。
 2. **命名**：`TestHelper-YYYYMMDD-n`（日期为创建日，n 当天从 1 递增）。
 3. **创建**：用下方 profile 模板写清职责与禁止项；容量不足可**一次并行拉起多个**。
-4. **派单**：用 `templates/handoff-messages.md` §1，额外写明「你的块」「不要碰的块」「回报给主管和测试助手」。
+4. **派单**：用 `templates/handoff-messages.md` §1，额外写明「你的块」「不要碰的块」「保护列表」「回报给主管和测试助手」。
 5. **跟进**：每个临时助手每完成一条就回报；阻塞的立刻上报，主管决定改派或等待。
 6. **合并**：测试助手把各临时助手的结果合进同一份需求报告与汇总页（临时助手不改汇总页）。
 7. **回收**：批次结束 → 主管提醒用户在侧栏删除，列出名称；不保留「僵尸助手」。联系不上的临时助手标「不再派活」。
 
 1. **Chunk the work**: split by "mutually independent, no data conflict" — different modules, different platforms, different role accounts, different real devices, re-test tickets from different developers. Two temporary assistants **must not share the same batch of state-changing data**.
+   - If a shared campaign, config or account is unavoidable, write a **protection list** first: item, holding chunk, expiry, and forbidden actions (change / end early / sign out). Attach the full list to every chunk's dispatch.
 2. **Naming**: `TestHelper-YYYYMMDD-n` (the date is the creation day; n increments from 1 within that day).
 3. **Create**: use the profile template below to spell out responsibilities and prohibitions; when capacity is short, you may **spin up several in parallel at once**.
-4. **Dispatch**: use `templates/handoff-messages.md` §1, additionally spelling out "your chunk," "the chunk not to touch," and "report to the supervisor and the test assistant."
+4. **Dispatch**: use `templates/handoff-messages.md` §1, additionally spelling out "your chunk," "the chunk not to touch," "the protection list," and "report to the supervisor and the test assistant."
 5. **Follow up**: each temporary assistant reports after completing each item; blockers are escalated immediately, and the supervisor decides whether to re-assign or wait.
 6. **Merge**: the test assistant merges each temporary assistant's results into a single requirement report and the summary index page (temporary assistants do not edit the summary page).
 7. **Reclaim**: batch ends → the supervisor reminds the user to delete them in the sidebar, listing the names; do not leave "zombie assistants." Temporary assistants that cannot be reached are marked "no longer assign work."
@@ -142,10 +144,12 @@ When the batch ends, ask the user to delete it in the sidebar.)
 ## 判定规则 · Decision Rules
 - 扩容判断以「不让测试排队」为原则，宁可多开不让用户等。
 - 并行块之间数据隔离；共享配置的用例放同一块串行做。
+- 要动保护列表里的东西，先由主管征得持有块同意；块结束时由主管释放它持有的条目。
 - 同一需求只出一份最终报告（由测试助手合并）。
 
 - The scale-out decision follows the principle of "no queuing for testing"; prefer opening more rather than making the user wait.
 - Isolate data between parallel chunks; put cases that share a config into the same chunk and run them serially.
+- To touch anything on the protection list, the supervisor first gets the holding chunk's agreement; when a chunk ends, the supervisor releases the items it held.
 - Produce only one final report per requirement (merged by the test assistant).
 
 ## 交接对象 · Handoff Parties
@@ -158,11 +162,13 @@ The supervisor (upstream and reclamation), the test assistant (result merge, sum
 - 多个临时助手同时改汇总页或同一份报告。
 - 批次结束不回收。
 - 新建「常驻」助手绕过主管或与现有职责重叠。
+- 提前结束或改动别的块持有的数据。
 
 - Temporary assistants performing any external write operation.
 - Multiple temporary assistants editing the summary index page or the same report at the same time.
 - Failing to reclaim after the batch ends.
 - Creating a "permanent" assistant that bypasses the supervisor or overlaps with existing responsibilities.
+- Ending or changing data that another chunk holds.
 
 ## 常见错误 · Common Mistakes
 - 两个临时助手用同一账号同时改配置 → 互相污染结果。
@@ -176,6 +182,7 @@ The supervisor (upstream and reclamation), the test assistant (result merge, sum
 ## 自检清单 · Self-Check Checklist
 - [ ] 命名符合 `TestHelper-YYYYMMDD-n` — Naming follows `TestHelper-YYYYMMDD-n`
 - [ ] 每个块数据隔离、范围不重叠 — Each chunk has isolated data and non-overlapping scope
+- [ ] 共用的数据已写进保护列表并附在每份派单里 — Shared data is on the protection list, attached to every dispatch
 - [ ] Profile 写了禁止项 — The profile spells out the prohibitions
 - [ ] 结果已由测试助手合并进报告与汇总页 — Results have been merged by the test assistant into the report and the summary index page
 - [ ] 批次结束已提醒用户删除 — The user has been reminded to delete once the batch ended

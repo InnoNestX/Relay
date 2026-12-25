@@ -9,6 +9,7 @@
 用户 HH:MM 原话：「……」
 任务：<需求名称>（任务 <编号>，用例文档 <链接>）
 你的块：<模块 / 用例区间 / 单号列表>；不要碰：<其他块>
+保护列表：<对象>｜持有：<块>｜到：<时间>｜禁止：<改 / 提前结束 / 踢下线>（没有写「无」）
 方式：默认无头；后台走 {ADMIN_ACCESS_ROUTE}；账号用途 <名>（保险库注入，不打印）
 数据：可复用 <租户/账号>；需要的数据自己造，优先 {DATA_FACTORY_PROJECT}；改配置先记原值、验证完马上改回
 判定：按最新需求，符合即通过；不符合直接提单（交缺陷助手，正文贴截图）；拿不准写报告开头编号「疑似问题待确认」
@@ -21,6 +22,7 @@
 User's words at HH:MM: "……"
 Task: <requirement name> (task <number>, case document <link>)
 Your block: <module / case range / ticket-number list>; do not touch: <other blocks>
+Protection list: <item> | held by: <block> | until: <time> | do not: <change / end early / sign out> (write "None" if empty)
 Method: headless by default; access the backend via {ADMIN_ACCESS_ROUTE}; account purpose <name> (injected from the vault, not printed)
 Data: you may reuse <tenant/account>; fabricate the data you need yourself, preferring {DATA_FACTORY_PROJECT}; before changing a config record the original value, and change it back immediately after verifying
 Judgment: by the latest requirement — compliant means Pass; if non-compliant, file a ticket directly (hand to the defect assistant, paste screenshots in the body); if unsure, number it at the top of the report as "Suspected issue to be confirmed"

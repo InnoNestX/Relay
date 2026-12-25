@@ -1,25 +1,25 @@
 ---
-description: relay — multi-agent dev+test workflow with a scoring gate
+description: Relay — multi-agent dev+test workflow with a scoring gate
 globs:
 alwaysApply: false
 ---
 
-# relay workflow (Cursor)
+# Relay workflow (Cursor)
 
-Use the **relay** workflow for development and testing tasks.
+Use the **Relay** workflow for development and testing tasks.
 
 - A **supervisor** only splits, dispatches (quoting the user's words + time),
   follows up and summarizes — it never executes.
 - Each specialist owns **one** external write channel (defect system, chat,
   knowledge base, code/deploy, report index).
 - Judge against the **latest** requirement; testing never queues — scale out
-  parallel helpers; testers create their own data; **security red lines override
+  parallel helpers with a protection list for shared data; testers create their own data; **security red lines override
   everything**.
 - **Before delivering, run the scoring gate** (`workflow-scorecard`): confirm the
   flow was followed, score the run out of 100, and only finish when the score
   reaches `PASS_SCORE` (default 80) — otherwise run the optimization loop.
 
-To load the full skills: run the relay **MCP server**
+To load the full skills: run the Relay **MCP server**
 (`docker run -i --rm xuxuclassmate/relay:0.4.2@sha256:4ce5281fc95bbc709caf47c530031bc0750cb0f3168860cf456796e91c3165e8`, or `node server/index.mjs`) and call
 `relay_list_skills` / `relay_get_skill` / `relay_scorecard`, or copy the
 `skills/` folder into your Cursor rules.

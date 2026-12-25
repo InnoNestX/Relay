@@ -1,21 +1,21 @@
 ---
 name: workflow-scorecard
 description: >-
-  所有助手交付前自评、主管收尾前复核时使用：按 relay 流程给本次执行打分（满分 100），
+  所有助手交付前自评、主管收尾前复核时使用：按 Relay 流程给本次执行打分（满分 100），
   先判断是否按流程走、再看是否达到 {PASS_SCORE} 分。没按流程走就强制回到流程从缺失环节重走；
-  走完但低于阈值就触发优化重跑，直到达标。这是 relay 的兜底门禁。
+  走完但低于阈值就触发优化重跑，直到达标。这是 Relay 的兜底门禁。
   For every assistant to self-assess before delivery and for the supervisor to review before wrap-up:
-  score this execution against the relay workflow (out of 100) — first decide whether the workflow was
+  score this execution against the Relay workflow (out of 100) — first decide whether the workflow was
   followed, then whether it reaches {PASS_SCORE}. If the workflow was not followed, force a return to the
   workflow and re-run from the missing step; if it was followed but falls below the threshold, trigger an
-  optimization re-run until it passes. This is relay's backstop gate.
+  optimization re-run until it passes. This is Relay's backstop gate.
 ---
 
-# 流程评分与门禁（relay 兜底机制）· Workflow Scoring and Gate (relay's Backstop Mechanism)
+# 流程评分与门禁（Relay 兜底机制）· Workflow Scoring and Gate (Relay's Backstop Mechanism)
 
-一句话：**先问“有没有按 relay 流程走”，再问“走得好不好（分数）”。前者是硬门禁，后者决定是否重跑。**
+一句话：**先问“有没有按 Relay 流程走”，再问“走得好不好（分数）”。前者是硬门禁，后者决定是否重跑。**
 
-In one sentence: **first ask "was the relay workflow followed," then ask "how well was it done (the score)." The former is a hard gate; the latter decides whether to re-run.**
+In one sentence: **first ask "was the Relay workflow followed," then ask "how well was it done (the score)." The former is a hard gate; the latter decides whether to re-run.**
 
 ## 适用角色 · Applicable Roles
 - 全部助手：交付 / 回报前对自己这一环做**自评**。
@@ -66,11 +66,11 @@ Verify item by item that the key steps **exist and are in the correct order**:
 7. **Security red lines** are untouched throughout (credentials never enter code/the repo, data is masked, deployment is submitted only with authorization).
 
 判定：
-- 若 `{ENFORCE_FLOW}` 为 true，**只要有关键环节缺失或乱序 → 判「未按流程」→ 不进入打分，直接从缺失环节起按 relay 流程强制重走**，走完回到第 1 步重检。
+- 若 `{ENFORCE_FLOW}` 为 true，**只要有关键环节缺失或乱序 → 判「未按流程」→ 不进入打分，直接从缺失环节起按 Relay 流程强制重走**，走完回到第 1 步重检。
 - 全部关键环节齐全且顺序正确 → 进入第 2 步打分。
 
 Decision:
-- If `{ENFORCE_FLOW}` is true, **whenever a key step is missing or out of order → judge it "workflow not followed" → do not proceed to scoring; force a re-run along the relay workflow starting from the missing step**, and after completing it, return to Step 1 to re-check.
+- If `{ENFORCE_FLOW}` is true, **whenever a key step is missing or out of order → judge it "workflow not followed" → do not proceed to scoring; force a re-run along the Relay workflow starting from the missing step**, and after completing it, return to Step 1 to re-check.
 - All key steps present and in correct order → proceed to scoring in Step 2.
 
 ### 2. 打分（按评分卡逐项给分，合计满分 100）· Scoring (score each item on the scorecard, 100 total)
@@ -103,11 +103,11 @@ Write each round's scoring into the criteria ledger or the end of the report: `�
 ## 判定规则 · Decision Rules
 - **流程符合性优先于分数**：没按流程走，分数再高也不放行。
 - 阈值以 `{PASS_SCORE}` 为准，用户可临时指定其它分数。
-- 本分数只评估「本次是否遵循 relay 流程」，**不替代测试结论本身**（通过/不通过仍由执行证据决定）。
+- 本分数只评估「本次是否遵循 Relay 流程」，**不替代测试结论本身**（通过/不通过仍由执行证据决定）。
 
 - **Workflow conformance takes priority over the score**: if the workflow was not followed, do not pass it through no matter how high the score.
 - The threshold follows `{PASS_SCORE}`; the user may specify a different score temporarily.
-- This score only assesses "whether this run followed the relay workflow"; it **does not replace the test conclusion itself** (pass/fail is still decided by execution evidence).
+- This score only assesses "whether this run followed the Relay workflow"; it **does not replace the test conclusion itself** (pass/fail is still decided by execution evidence).
 
 ## 产出模板 · Output Template
 `{SCORECARD}` 的评分表 + 一行结论：

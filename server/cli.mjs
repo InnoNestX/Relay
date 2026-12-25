@@ -51,7 +51,7 @@ async function main() {
         const src = path.join(root(), d);
         if (existsSync(src)) cpSync(src, path.join(dest, d), { recursive: true });
       }
-      console.log(`installed relay pack -> ${dest}`);
+      console.log(`installed Relay pack -> ${dest}`);
       console.log(hint(tool, dest));
       break;
     }
@@ -76,12 +76,12 @@ function hint(tool, dest) {
   if (tool === 'claude' || tool === 'claude-code')
     return `Point Claude Code at ${dest}/skills, or use the Claude Code plugin in plugins/claude-code.`;
   if (tool === 'cursor')
-    return `Add ${dest}/relay/skills to your Cursor rules, or use plugins/cursor/relay.mdc.`;
-  return `Load ${dest}/relay/skills into your agent; any model can read the SKILL.md files.`;
+    return `Add ${dest}/skills to your Cursor rules, or use plugins/cursor/relay.mdc.`;
+  return `Load ${dest}/skills into your agent; any model can read the SKILL.md files.`;
 }
 
 function help() {
-  console.log(`relay — model-agnostic multi-agent dev+test workflow
+  console.log(`Relay — model-agnostic multi-agent dev+test workflow
 
 usage:
   relay list                 list skills + pass score

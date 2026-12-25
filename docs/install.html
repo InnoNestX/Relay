@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Install — relay</title>
-<meta name="description" content="Install relay in Claude Code, Cursor, ChatGPT, Gemini, Grok, ClawHub, Docker, or locally." />
+<title>Install — Relay</title>
+<meta name="description" content="Install Relay in Claude Code, Cursor, ChatGPT, Gemini, Grok, ClawHub, Docker, or locally." />
 <link rel="icon" href="favicon.svg" />
 <link rel="stylesheet" href="style.css" />
 </head>
 <body class="lang-en">
 
 <div class="nav"><div class="wrap">
-  <a class="brand" href="index.html"><img src="favicon.svg" alt="" /><span class="wm">relay</span></a>
+  <a class="brand" href="index.html"><img src="favicon.svg" alt="" /><span class="wm">Relay</span></a>
   <nav class="links">
     <a href="index.html">Home</a>
     <a href="install.html" class="active">Install</a>
     <a href="scoring.html">Scoring gate</a>
     <a href="skills.html">Skills</a>
-    <a href="https://github.com/InnoNestX/relay">GitHub</a>
+    <a href="https://github.com/InnoNestX/Relay">GitHub</a>
   </nav>
   <div class="toggle" role="group" aria-label="Language">
     <button type="button" data-lang="en" class="active">EN</button>
@@ -45,8 +45,8 @@
 
   <div class="toolcard anchor" id="claude-code">
     <h3>Claude Code</h3>
-    <p class="muted"><span class="l-en">A real plugin: slash commands + the 24 skills.</span><span class="l-zh">正式插件:slash 命令 + 24 个技能。</span></p>
-    <pre><code>/plugin marketplace add InnoNestX/relay
+    <p class="muted"><span class="l-en">A real plugin: slash commands + the 25 skills.</span><span class="l-zh">正式插件:slash 命令 + 25 个技能。</span></p>
+    <pre><code>/plugin marketplace add InnoNestX/Relay
 /plugin install relay@relay</code></pre>
     <p class="muted"><span class="l-en">Then run <code>/relay-start &lt;requirement&gt;</code> to act as the supervisor, or <code>/relay-score</code> to run the gate.</span><span class="l-zh">然后用 <code>/relay-start &lt;需求&gt;</code> 以主管身份启动,或 <code>/relay-score</code> 跑门禁。</span></p>
   </div>
@@ -93,7 +93,7 @@ clawhub package explore relay      # plugin (OpenClaw package)</code></pre>
 
   <div class="toolcard anchor" id="docker">
     <h3>Docker / <span class="l-en">local</span><span class="l-zh">本地</span></h3>
-    <pre><code>docker run --rm xuxuclassmate/relay:0.4.2@sha256:4ce5281fc95bbc709caf47c530031bc0750cb0f3168860cf456796e91c3165e8 list     # list the 24 skills
+    <pre><code>docker run --rm xuxuclassmate/relay:0.4.2@sha256:4ce5281fc95bbc709caf47c530031bc0750cb0f3168860cf456796e91c3165e8 list     # list the skills
 docker run --rm xuxuclassmate/relay:0.4.2@sha256:4ce5281fc95bbc709caf47c530031bc0750cb0f3168860cf456796e91c3165e8 score    # print the scoring gate
 docker run -i --rm xuxuclassmate/relay:0.4.2@sha256:4ce5281fc95bbc709caf47c530031bc0750cb0f3168860cf456796e91c3165e8       # run as an MCP server (stdio)
 
@@ -110,10 +110,10 @@ node server/index.mjs</code></pre>
     <p class="muted"><span class="l-en">Tools: <code>relay_list_skills</code>, <code>relay_get_skill</code>, <code>relay_get_file</code>, <code>relay_scorecard</code>.</span><span class="l-zh">工具:<code>relay_list_skills</code>、<code>relay_get_skill</code>、<code>relay_get_file</code>、<code>relay_scorecard</code>。</span></p>
   </div>
 
-  <p class="muted" style="margin-top:22px"><span class="l-en">Every integration is also in the repo under <a href="https://github.com/InnoNestX/relay/tree/main/plugins"><code>plugins/</code></a>. Replace each <code>{placeholder}</code> with your own systems before use — never put credentials in the placeholder file.</span><span class="l-zh">每种接入件也在仓库 <a href="https://github.com/InnoNestX/relay/tree/main/plugins"><code>plugins/</code></a> 下。使用前把每个 <code>{占位符}</code> 换成你自己的系统——占位文件里绝不填凭证。</span></p>
+  <p class="muted" style="margin-top:22px"><span class="l-en">Every integration is also in the repo under <a href="https://github.com/InnoNestX/Relay/tree/main/plugins"><code>plugins/</code></a>. Replace each <code>{placeholder}</code> with your own systems before use — never put credentials in the placeholder file.</span><span class="l-zh">每种接入件也在仓库 <a href="https://github.com/InnoNestX/Relay/tree/main/plugins"><code>plugins/</code></a> 下。使用前把每个 <code>{占位符}</code> 换成你自己的系统——占位文件里绝不填凭证。</span></p>
 </main>
 
-<footer><div class="wrap"><p><span class="wm">relay</span> — MIT · <a href="https://github.com/InnoNestX/relay">InnoNestX</a> · <a href="https://hub.docker.com/r/xuxuclassmate/relay">Docker Hub</a> · <a href="https://clawhub.ai/xuxuclassmate">ClawHub</a></p></div></footer>
+<footer><div class="wrap"><p><span class="wm">Relay</span> — MIT · <a href="https://github.com/InnoNestX/Relay">InnoNestX</a> · <a href="https://hub.docker.com/r/xuxuclassmate/relay">Docker Hub</a> · <a href="https://clawhub.ai/xuxuclassmate">ClawHub</a></p></div></footer>
 <script src="lang.js"></script>
 </body>
 </html>

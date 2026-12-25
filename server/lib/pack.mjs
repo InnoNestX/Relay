@@ -1,4 +1,4 @@
-// Shared helpers: read the relay pack (skills / conventions / templates / config)
+// Shared helpers: read the Relay pack (skills / conventions / templates / config)
 // from the repo root, regardless of where the server/CLI is launched.
 import { readdir, readFile, realpath } from 'node:fs/promises';
 import { existsSync, realpathSync } from 'node:fs';

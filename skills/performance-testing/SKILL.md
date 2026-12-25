@@ -72,6 +72,17 @@ Test assistant (execution and reporting); coding assistant (maintaining the repo
 6. **Report**: Follow the structure below; publish to the performance section of {REPORT_SITE}.
 7. **Retention limit**: The performance section **keeps at most {MAX_PERF_REPORTS}** reports; when a new report goes live, move the oldest to {ARCHIVE_DIR} (move out, do not delete).
 
+### 接口压测补充 · Additional Steps for API Load Tests
+1. 只压用户授权的环境和时段；开始和结束都经通知助手告知相关的人。
+2. 跑**完整业务流程**，不只压单个查询接口；写清并发、爬坡、时长和停止条件。
+3. 跑完先查 4xx / 5xx：大量 4xx 多半是登录、数据或参数失效，这一轮的吞吐量不能当结论。
+4. 仓库只留脚本和说明文档；结果文件进报告站，凭证运行时注入。
+
+1. Load only the environment and time window the user authorized; have the notifier tell the people concerned at the start and at the end.
+2. Run the **full business flow**, not one query endpoint; state concurrency, ramp-up, duration and stop conditions.
+3. Check 4xx / 5xx first: many 4xx usually means expired logins, data or parameters, and that round's throughput is not a valid conclusion.
+4. Keep only the script and its README in the repository; results go to the report site and credentials are injected at runtime.
+
 ## 报告结构 · Report Structure
 ```text
 1. 结论（基于 {TEST_ENV}）：达标/不达标项、最大瓶颈

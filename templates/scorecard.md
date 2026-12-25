@@ -1,4 +1,4 @@
-# relay 流程评分卡 · Workflow Scorecard
+# Relay 流程评分卡 · Workflow Scorecard
 
 > 配合 `skills/workflow-scorecard`。满分 100，通过线 `{PASS_SCORE}`（默认 80）。
 > 用法：先做流程符合性硬门禁（见该技能第 1 步），通过后再按下表逐项打分。

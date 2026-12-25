@@ -1,9 +1,9 @@
-# relay MCP server · MCP 服务配置
+# Relay MCP server · MCP 服务配置
 
-The relay MCP server exposes `relay_list_skills`, `relay_get_skill`, `relay_get_file`, and
+The Relay MCP server exposes `relay_list_skills`, `relay_get_skill`, `relay_get_file`, and
 `relay_scorecard` to any MCP-capable client. Add one of these to your client's MCP config.
 
-relay 的 MCP 服务向任意 MCP 客户端暴露 `relay_list_skills` / `relay_get_skill` /
+Relay 的 MCP 服务向任意 MCP 客户端暴露 `relay_list_skills` / `relay_get_skill` /
 `relay_get_file` / `relay_scorecard`。把下面任一段加进你客户端的 MCP 配置。
 
 ## Docker (no install) · Docker(免安装)
@@ -19,7 +19,7 @@ relay 的 MCP 服务向任意 MCP 客户端暴露 `relay_list_skills` / `relay_g
 ```json
 {
   "mcpServers": {
-    "relay": { "command": "node", "args": ["/absolute/path/to/relay/server/index.mjs"] }
+    "relay": { "command": "node", "args": ["/absolute/path/to/Relay/server/index.mjs"] }
   }
 }
 ```

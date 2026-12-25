@@ -22,10 +22,12 @@ description: >-
 - 执行中发现实际不符合最新需求，且口径明确。
 - 用户按编号确认某疑似问题「是 bug」。
 - 复测时发现新问题（与原单无关的另提）。
+- 本次需求涉及的接口两次耗时都超过 {SLOW_API_THRESHOLD_MS} ms（性能类，附耗时截图）。
 
 - During execution, the actual behavior is found not to match the latest requirement, and the rules/interpretation are clear.
 - The user confirms by number that a suspected issue "is a bug".
 - A new problem is found during retest (unrelated to the original ticket; file separately).
+- An API this requirement touches exceeds {SLOW_API_THRESHOLD_MS} ms on two measurements (performance type, with a timing screenshot).
 
 ## 输入 · Inputs
 - 问题现象、证据截图、需求描述截图。

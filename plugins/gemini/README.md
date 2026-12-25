@@ -1,4 +1,4 @@
-# relay for Google Gemini · Gemini 接入
+# Relay for Google Gemini · Gemini 接入
 
 Two ways, depending on whether you use the Gemini app or the Gemini CLI.
 
@@ -10,9 +10,9 @@ Two ways, depending on whether you use the Gemini app or the Gemini CLI.
 3. Attach the `skills/*/SKILL.md` + `templates/scorecard.md` as knowledge files. · 把这些文件作为知识附上。
 
 ## B. Gemini CLI — MCP server · Gemini CLI — MCP 服务
-Add relay to `~/.gemini/settings.json`:
+Add Relay to `~/.gemini/settings.json`:
 
-把 relay 加进 `~/.gemini/settings.json`:
+把 Relay 加进 `~/.gemini/settings.json`:
 
 ```json
 {

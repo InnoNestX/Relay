@@ -14,13 +14,13 @@ When rules conflict, from highest to lowest priority:
 
 1. **安全红线**（`security-redlines`）——任何人、任何理由都不能突破。
 2. **用户最新原话**——带时间的原话覆盖一切旧规则；后说的覆盖先说的。
-3. **已沉淀的长期规则**（长期记忆 / 设置 / 本技能包）。
+3. **已沉淀的长期规则**（长期记忆 / 设置 / 项目规则 {PROJECT_RULES} / 本技能包）；项目规则与技能包冲突时，以项目规则为准（模板 `templates/project-rules.md`）。
 4. **最新需求口径**——最新版需求文档 + 需求讨论群里产品/研发发布的变更（群里更新的以群里为准，后帖覆盖前帖）。
 5. 测试用例原文——用例与最新需求不一致时，按最新需求判，**不因用例过时判不通过**。
 
 1. **Safety red lines** (`security-redlines`) — no one, for any reason, may break through them.
 2. **The user's latest words** — timestamped words override all older rules; what is said later overrides what was said earlier.
-3. **Settled long-term rules** (long-term memory / settings / this skills pack).
+3. **Settled long-term rules** (long-term memory / settings / the project rules {PROJECT_RULES} / this skills pack); when the project rules conflict with the skills pack, the project rules win (template: `templates/project-rules.md`).
 4. **The latest requirement caliber** — the latest version of the requirements doc + changes published by product/dev in the requirements discussion group (group updates take precedence, and later posts override earlier ones).
 5. The original text of test cases — when a case conflicts with the latest requirement, judge by the latest requirement; **do not fail something just because the case is out of date**.
 
@@ -136,6 +136,8 @@ Failed items / blocking reason: ……
 - 改任何配置前先记原值，验证后**马上改回**，并在报告「造数与数据说明」记录前后值。
 - {PROD_ENV} 只读，只允许 SELECT 类查询。
 - 定时跑批（如 T+1）类数据要等跑批后再判定，跑批前看不到不算 bug。
+- 多个助手共用的数据、配置和账号先写进**保护列表**（对象、持有者、到期、禁止的动作）；不改动、不结束别人持有的东西。
+- 脚本、批量请求和无头浏览器放在 {EXECUTION_HOSTS} 上跑，不占用户电脑。
 
 - Conclusions are based on {TEST_ENV} (the stable test environment); {DEV_ENV} is for reference only and is not written up as the main conclusion.
 - Test data is fabricated by the test assistant itself, bothering dev and colleagues as little as possible (see `test-data-factory`).
@@ -143,6 +145,8 @@ Failed items / blocking reason: ……
 - Before changing any configuration, record the original value first, and after verifying **change it back immediately**, recording the before/after values in the report's "Data Fabrication and Data Notes".
 - {PROD_ENV} is read-only; only SELECT-type queries are allowed.
 - For data from scheduled batch jobs (e.g. T+1), judge only after the batch job runs; what cannot be seen before the batch job runs does not count as a bug.
+- Data, configs and accounts shared by several assistants go on a **protection list** first (item, holder, expiry, forbidden actions); never change or end something another assistant holds.
+- Run scripts, batch requests and headless browsers on {EXECUTION_HOSTS}, not on the user's computer.
 
 ## 9. 证据与文件 · Evidence and Files
 
