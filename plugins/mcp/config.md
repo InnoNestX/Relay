@@ -10,7 +10,7 @@ Relay 的 MCP 服务向任意 MCP 客户端暴露 `relay_list_skills` / `relay_g
 ```json
 {
   "mcpServers": {
-    "relay": { "command": "docker", "args": ["run", "-i", "--rm", "xuxuclassmate/relay:0.4.2@sha256:4ce5281fc95bbc709caf47c530031bc0750cb0f3168860cf456796e91c3165e8"] }
+    "relay": { "command": "docker", "args": ["run", "-i", "--rm", "xuxuclassmate/relay:0.5.0@sha256:0cd7f398c3eb35b74de221c8c8f5a6a71bdbf8772291da902aa54fb15ff5e379"] }
   }
 }
 ```
@@ -31,5 +31,5 @@ Relay 的 MCP 服务向任意 MCP 客户端暴露 `relay_list_skills` / `relay_g
 - **ChatGPT**: Settings → Connectors / Developer mode → add MCP server — see `plugins/chatgpt/`.
 - **Any other MCP client**: same JSON under its `mcpServers` key.
 
-> Tip · 提示: `docker run --rm xuxuclassmate/relay:0.4.2@sha256:4ce5281fc95bbc709caf47c530031bc0750cb0f3168860cf456796e91c3165e8 list` and `... score` also work as a quick CLI
+> Tip · 提示: `docker run --rm xuxuclassmate/relay:0.5.0@sha256:0cd7f398c3eb35b74de221c8c8f5a6a71bdbf8772291da902aa54fb15ff5e379 list` and `... score` also work as a quick CLI
 > without any MCP client. 不接客户端时,这两条命令也能直接用。
