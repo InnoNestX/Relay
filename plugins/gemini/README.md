@@ -17,7 +17,7 @@ Add Relay to `~/.gemini/settings.json`:
 ```json
 {
   "mcpServers": {
-    "relay": { "command": "docker", "args": ["run", "-i", "--rm", "xuxuclassmate/relay:0.5.0@sha256:0cd7f398c3eb35b74de221c8c8f5a6a71bdbf8772291da902aa54fb15ff5e379"] }
+    "relay": { "command": "docker", "args": ["run", "-i", "--rm", "xuxuclassmate/relay:0.5.1"] }
   }
 }
 ```

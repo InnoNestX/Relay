@@ -6,7 +6,7 @@ import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { z } from 'zod';
 import { listSkills, getSkill, getFile, passScore, scorecard } from './lib/pack.mjs';
 
-const server = new McpServer({ name: 'relay', version: '0.5.0' });
+const server = new McpServer({ name: 'relay', version: '0.5.1' });
 
 const text = (t) => ({ content: [{ type: 'text', text: t }] });
 
