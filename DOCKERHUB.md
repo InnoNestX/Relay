@@ -15,17 +15,17 @@ gate** checks the flow was followed and re-runs until it passes (default pass 80
 Point any MCP client (Claude Code, Cursor, Gemini CLI, ChatGPT connectors, …) at:
 
 ```json
-{ "mcpServers": { "relay": { "command": "docker", "args": ["run","-i","--rm","xuxuclassmate/relay:0.5.1"] } } }
+{ "mcpServers": { "relay": { "command": "docker", "args": ["run","-i","--rm","xuxuclassmate/relay:0.5.1@sha256:d558000ffb6c5dced363316424517c01b301c4964073aee91cfe3a50dcfddd96"] } } }
 ```
 
 Tools exposed: `relay_list_skills`, `relay_get_skill`, `relay_get_file`, `relay_scorecard`.
 
 ## Use as a CLI
 ```bash
-docker run --rm xuxuclassmate/relay:0.5.1 list        # list the skills
-docker run --rm xuxuclassmate/relay:0.5.1 show supervisor
-docker run --rm xuxuclassmate/relay:0.5.1 score       # print the scoring gate
-docker run --rm xuxuclassmate/relay:0.5.1 help
+docker run --rm xuxuclassmate/relay:0.5.1@sha256:d558000ffb6c5dced363316424517c01b301c4964073aee91cfe3a50dcfddd96 list        # list the skills
+docker run --rm xuxuclassmate/relay:0.5.1@sha256:d558000ffb6c5dced363316424517c01b301c4964073aee91cfe3a50dcfddd96 show supervisor
+docker run --rm xuxuclassmate/relay:0.5.1@sha256:d558000ffb6c5dced363316424517c01b301c4964073aee91cfe3a50dcfddd96 score       # print the scoring gate
+docker run --rm xuxuclassmate/relay:0.5.1@sha256:d558000ffb6c5dced363316424517c01b301c4964073aee91cfe3a50dcfddd96 help
 ```
 
 ## What's inside

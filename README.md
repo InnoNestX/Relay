@@ -52,7 +52,7 @@
 node server/cli.mjs list            # list skills + pass score
 node server/cli.mjs score           # print the scoring gate
 node server/index.mjs               # run as an MCP server (stdio)
-docker run -i --rm xuxuclassmate/relay:0.5.1   # same, in a container
+docker run -i --rm xuxuclassmate/relay:0.5.1@sha256:d558000ffb6c5dced363316424517c01b301c4964073aee91cfe3a50dcfddd96   # same, in a container
 ```
 
 ### Claude Code

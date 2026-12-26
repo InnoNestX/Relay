@@ -20,6 +20,6 @@ Use the **Relay** workflow for development and testing tasks.
   reaches `PASS_SCORE` (default 80) — otherwise run the optimization loop.
 
 To load the full skills: run the Relay **MCP server**
-(`docker run -i --rm xuxuclassmate/relay:0.5.1`, or `node server/index.mjs`) and call
+(`docker run -i --rm xuxuclassmate/relay:0.5.1@sha256:d558000ffb6c5dced363316424517c01b301c4964073aee91cfe3a50dcfddd96`, or `node server/index.mjs`) and call
 `relay_list_skills` / `relay_get_skill` / `relay_scorecard`, or copy the
 `skills/` folder into your Cursor rules.
